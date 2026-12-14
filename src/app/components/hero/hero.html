@@ -1,0 +1,53 @@
+<section class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <span class="hero__status"><span class="dot"></span>{{ i.tr(profile.availability) }}</span>
+      <h1>
+        <span class="hello">{{ i.t('hero.hello') }}</span>
+        {{ profile.name }}
+      </h1>
+      <p class="hero__title">{{ i.tr(profile.title) }}</p>
+      <p class="hero__tagline">{{ i.tr(profile.tagline) }}</p>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary" routerLink="/" fragment="projects">{{ i.t('hero.viewProjects') }} <app-icon name="arrow" [size]="18" /></a>
+        <a class="btn btn--ghost" [href]="profile.links.cv" target="_blank" rel="noopener">
+          <app-icon name="download" [size]="18" /> {{ i.t('hero.downloadCv') }}
+        </a>
+      </div>
+
+      <div class="hero__social">
+        <a class="icon-btn" [href]="profile.links.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <app-icon name="linkedin" [size]="18" />
+        </a>
+        <a class="icon-btn" [href]="profile.links.github" target="_blank" rel="noopener" aria-label="GitHub">
+          <app-icon name="github" [size]="18" />
+        </a>
+        <a class="icon-btn" [href]="'mailto:' + profile.links.email" aria-label="Email">
+          <app-icon name="mail" [size]="18" />
+        </a>
+        <span class="hero__loc"><app-icon name="pin" [size]="16" /> {{ profile.location }}</span>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="photo">
+        <img [src]="profile.photo" [alt]="i.t('hero.portrait') + ' ' + profile.name" width="900" height="943" fetchpriority="high" />
+        <span class="pad pad--tl"></span><span class="pad pad--tr"></span>
+        <span class="pad pad--bl"></span><span class="pad pad--br"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="hero__stats">
+      @for (s of stats; track s.key) {
+        <li>
+          <strong>{{ s.value }}</strong>
+          <span>{{ i.t(s.key) }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

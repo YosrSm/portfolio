@@ -1,0 +1,131 @@
+@if (project(); as p) {
+  <article class="detail">
+    <header class="head">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a routerLink="/">{{ i.t('detail.home') }}</a>
+          <span>/</span>
+          <a routerLink="/" fragment="projects">{{ i.t('nav.projects') }}</a>
+          <span>/</span>
+          <span class="here">{{ i.tr(p.title) }}</span>
+        </nav>
+
+        <div class="head__row">
+          <div>
+            <span class="ctx">{{ i.tr(p.context) }} · {{ p.organization }} · {{ i.tr(p.period) }}</span>
+            <h1>{{ i.tr(p.title) }}</h1>
+            <p class="sub">{{ i.tr(p.subtitle) }}</p>
+          </div>
+          <a class="btn btn--primary gh" [href]="repo()" target="_blank" rel="noopener">
+            <app-icon name="github" [size]="18" /> GitHub
+          </a>
+        </div>
+
+        <!-- Thumbnail strip: images in small format, click to enlarge -->
+        <section class="gallery" [attr.aria-label]="i.t('detail.gallery')">
+          <div class="gallery__head">
+            <h2><app-icon name="image" [size]="18" /> {{ i.t('detail.gallery') }}</h2>
+            @if (p.images.length) {
+              <span>{{ i.t('detail.galleryHint') }}</span>
+            }
+          </div>
+          @if (p.images.length) {
+            <div class="thumbs">
+              @for (img of p.images; track img.src; let n = $index) {
+                <button type="button" class="thumb" (click)="viewer.set(n)" [attr.aria-label]="i.tr(img.caption)">
+                  <span class="thumb__img"><img [src]="img.src" alt="" loading="lazy" /></span>
+                  <span class="thumb__cap">{{ i.tr(img.caption) }}</span>
+                </button>
+              }
+            </div>
+          } @else {
+            <p class="empty">{{ i.t('detail.noImages') }}</p>
+          }
+        </section>
+      </div>
+    </header>
+
+    <div class="container body">
+      <div class="main">
+        <section class="block">
+          <h2><span class="n">01</span> {{ i.t('detail.overview') }}</h2>
+          <p class="overview">{{ i.tr(p.overview) }}</p>
+        </section>
+
+        <section class="block">
+          <h2><span class="n">02</span> {{ i.t('detail.contributions') }}</h2>
+          <ol class="contrib">
+            @for (c of p.contributions; track $index) {
+              <li>
+                <span class="tick"><app-icon name="check" [size]="16" /></span>
+                <span>{{ i.tr(c) }}</span>
+              </li>
+            }
+          </ol>
+        </section>
+
+        <section class="block">
+          <h2><span class="n">03</span> {{ i.t('detail.tech') }}</h2>
+          <div class="tags">
+            @for (t of p.tags; track t) {
+              <span class="tag">{{ t }}</span>
+            }
+          </div>
+        </section>
+      </div>
+
+      <aside class="side">
+        <div class="card facts">
+          <h3>{{ i.t('detail.facts') }}</h3>
+          <dl>
+            <div><dt>{{ i.t('detail.type') }}</dt><dd>{{ i.tr(p.context) }}</dd></div>
+            <div><dt>{{ i.t('detail.org') }}</dt><dd>{{ p.organization }}</dd></div>
+            <div><dt>{{ i.t('detail.period') }}</dt><dd>{{ i.tr(p.period) }}</dd></div>
+            <div><dt>{{ i.t('detail.repo') }}</dt><dd class="mono">{{ repoLabel() }}</dd></div>
+          </dl>
+        </div>
+
+        <div class="card repo">
+          <span class="repo__icon"><app-icon name="github" [size]="26" /></span>
+          <h3>{{ i.t('detail.repoTitle') }}</h3>
+          <p>{{ i.t('detail.repoText') }}</p>
+          <a class="btn btn--ghost" [href]="repo()" target="_blank" rel="noopener">
+            {{ i.t('detail.openRepo') }} <app-icon name="external" [size]="16" />
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="container pager" aria-label="Projects">
+      @if (prev(); as pv) {
+        <a class="card pager__link" [routerLink]="['/projects', pv.id]">
+          <small><app-icon name="left" [size]="14" /> {{ i.t('detail.prev') }}</small>
+          <span>{{ i.tr(pv.title) }}</span>
+        </a>
+      } @else {
+        <span></span>
+      }
+      @if (next(); as nx) {
+        <a class="card pager__link pager__link--next" [routerLink]="['/projects', nx.id]">
+          <small>{{ i.t('detail.next') }} <app-icon name="right" [size]="14" /></small>
+          <span>{{ i.tr(nx.title) }}</span>
+        </a>
+      }
+    </nav>
+  </article>
+
+  @if (viewer() !== null) {
+    <app-lightbox
+      [images]="p.images"
+      [title]="i.tr(p.title)"
+      [index]="viewer()!"
+      (indexChange)="viewer.set($event)"
+      (closed)="viewer.set(null)"
+    />
+  }
+} @else {
+  <div class="container missing">
+    <p>{{ i.t('detail.notFound') }}</p>
+    <a class="btn btn--primary" routerLink="/" fragment="projects">{{ i.t('detail.back') }}</a>
+  </div>
+}

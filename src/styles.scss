@@ -1,0 +1,302 @@
+/* ==========================================================================
+   Global design tokens — PCB-inspired: solder-mask dark green + copper/gold
+   ========================================================================== */
+:root {
+  --bg: #08110e;
+  --bg-2: #0c1814;
+  --surface: #0f1d18;
+  --surface-2: #142620;
+  --border: #1e3a31;
+  --border-strong: #2b5144;
+  --text: #e8f0ec;
+  --muted: #9db2a8;
+  --faint: #6f877c;
+  --copper: #d9a15a;
+  --copper-2: #f0c27f;
+  --copper-dim: rgba(217, 161, 90, 0.14);
+  --mask: #3fa37a;
+  --mask-dim: rgba(63, 163, 122, 0.14);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', var(--font-sans);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --container: 1160px;
+  --nav-h: 68px;
+  --mint: #8fd6b5;
+  --nav-bg: rgba(8, 17, 14, 0.82);
+  --nav-menu: rgba(8, 17, 14, 0.97);
+  --surface-a: rgba(15, 29, 24, 0.7);
+  --hover: rgba(255, 255, 255, 0.04);
+  --img-bg: #c9ccd8;
+  --grid-line: rgba(63, 163, 122, 0.07);
+  color-scheme: dark;
+}
+
+/* Light theme: same PCB idea, printed on a white board */
+:root[data-theme='light'] {
+  --bg: #f4f7f5;
+  --bg-2: #ebf1ed;
+  --surface: #ffffff;
+  --surface-2: #f1f5f2;
+  --border: #d5e0d9;
+  --border-strong: #b4c7bb;
+  --text: #0f1f19;
+  --muted: #475d53;
+  --faint: #6a7f75;
+  --copper: #a5641a;
+  --copper-2: #874f10;
+  --copper-dim: rgba(165, 100, 26, 0.12);
+  --mask: #23845c;
+  --mask-dim: rgba(35, 132, 92, 0.1);
+  --mint: #1b7350;
+  --nav-bg: rgba(244, 247, 245, 0.85);
+  --nav-menu: rgba(244, 247, 245, 0.98);
+  --surface-a: rgba(255, 255, 255, 0.8);
+  --hover: rgba(15, 31, 25, 0.05);
+  --shadow: 0 20px 50px -24px rgba(15, 31, 25, 0.25);
+  --grid-line: rgba(35, 132, 92, 0.08);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 8px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--copper);
+  color: #120c04;
+}
+
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 96px 0;
+  position: relative;
+}
+
+.section--alt {
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-head {
+  margin-bottom: 48px;
+  max-width: 720px;
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--copper);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    &::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--copper);
+      border-radius: 2px;
+    }
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    margin-top: 12px;
+  }
+
+  p {
+    color: var(--muted);
+    margin-top: 14px;
+    font-size: 1.05rem;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &--primary {
+    background: var(--copper);
+    color: #1a1006;
+
+    &:hover {
+      background: var(--copper-2);
+    }
+  }
+
+  &--ghost {
+    border-color: var(--border-strong);
+    color: var(--text);
+    background: var(--hover);
+
+    &:hover {
+      border-color: var(--copper);
+      color: var(--copper-2);
+    }
+  }
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: var(--copper-2);
+    border-color: var(--copper);
+    transform: translateY(-2px);
+  }
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--mask-dim);
+  color: var(--mint);
+  border: 1px solid rgba(63, 163, 122, 0.25);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* ---------- Reveal-on-scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .btn:hover,
+  .icon-btn:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 72px 0;
+  }
+  .section-head {
+    margin-bottom: 36px;
+  }
+}
+
+:root[data-theme='light'] .btn--primary {
+  color: #fff;
+}

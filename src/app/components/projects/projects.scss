@@ -1,0 +1,139 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pc {
+  position: relative;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    border-color: var(--copper);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+
+    .go {
+      gap: 10px;
+    }
+  }
+}
+
+.pc__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pc__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--copper-dim);
+  color: var(--copper);
+}
+
+.pc__num {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--faint);
+}
+
+.ctx {
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin-top: 8px;
+}
+
+.org {
+  color: var(--mint);
+  font-weight: 500;
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+
+.desc {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.pc__foot {
+  margin-top: auto;
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px dashed var(--border-strong);
+  margin-block-start: 22px;
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--copper-2);
+  transition: gap 0.2s ease;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--faint);
+}
+
+.more {
+  margin-top: 40px;
+  text-align: center;
+  color: var(--muted);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 6px;
+    color: var(--copper-2);
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .pc {
+    padding: 22px;
+  }
+}

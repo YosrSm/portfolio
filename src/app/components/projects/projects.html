@@ -1,0 +1,43 @@
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">04 · {{ i.t('proj.eyebrow') }}</span>
+      <h2>{{ i.t('proj.title') }}</h2>
+      <p>{{ i.t('proj.intro') }}</p>
+    </div>
+
+    <div class="grid">
+      @for (p of projects; track p.id; let n = $index) {
+        <a class="card pc" [routerLink]="['/projects', p.id]" appReveal>
+          <div class="pc__top">
+            <span class="pc__icon"><app-icon [name]="p.icon" [size]="24" /></span>
+            <span class="pc__num">{{ (n + 1).toString().padStart(2, '0') }}</span>
+          </div>
+          <span class="ctx">{{ i.tr(p.context) }} · {{ i.tr(p.period) }}</span>
+          <h3>{{ i.tr(p.title) }}</h3>
+          <p class="org">{{ p.organization }}</p>
+          <p class="desc">{{ i.tr(p.summary) }}</p>
+          <div class="tags">
+            @for (t of p.tags.slice(0, 4); track t) {
+              <span class="tag">{{ t }}</span>
+            }
+          </div>
+          <div class="pc__foot">
+            <span class="go">{{ i.t('proj.details') }} <app-icon name="arrow" [size]="16" /></span>
+            @if (p.images.length) {
+              <span class="count">
+                <app-icon name="image" [size]="15" />
+                {{ p.images.length }} {{ p.images.length > 1 ? i.t('proj.images') : i.t('proj.image') }}
+              </span>
+            }
+          </div>
+        </a>
+      }
+    </div>
+
+    <p class="more" appReveal>
+      {{ i.t('proj.moreOn') }}
+      <a [href]="githubProfile" target="_blank" rel="noopener"><app-icon name="github" [size]="16" /> github.com/YosrSm</a>
+    </p>
+  </div>
+</section>
